@@ -32,45 +32,8 @@ body{
   font-family:"Cormorant Garamond",Georgia,serif;
   overflow-x:hidden;
 }
-body.locked{overflow:hidden}
 img{max-width:100%}
-
-/* ================= TEMPLE DOOR GATE ================= */
-.gate{
-  position:fixed; inset:0; z-index:100;
-  display:flex; perspective:1800px;
-  background:#1d0a0d;
-  transition:background 1.2s ease 0.6s;
-  cursor:pointer;
-}
-.door{
-  position:relative; width:50%; height:100%;
-  overflow:hidden;
-  transition:transform 2s cubic-bezier(.7,0,.25,1), filter 2s;
-  will-change:transform;
-}
-.door.left{transform-origin:left center}
-.door.right{transform-origin:right center}
-.door-img{
-  position:absolute; top:0; width:100vw; height:100%;
-  background:url("temple-door.png") center 60%/cover no-repeat;
-}
-.door.left .door-img{left:0}
-.door.right .door-img{right:0}
-.gate.open{background:transparent; pointer-events:none}
-.gate.open .door.left{transform:rotateY(-100deg); filter:brightness(.5)}
-.gate.open .door.right{transform:rotateY(100deg); filter:brightness(.5)}
-.gate-text{
-  position:absolute; left:0; right:0; top:0;
-  padding:34px 16px 60px; text-align:center; color:var(--gold2);
-  background:linear-gradient(180deg,rgba(29,10,13,.85),rgba(29,10,13,0));
-  transition:opacity .6s;
-}
-.gate.open .gate-text{opacity:0}
-.gate-text .g-om{font-family:"Noto Serif Kannada",serif;font-size:15px;opacity:.9}
-.gate-text .g-names{font-family:"Great Vibes",cursive;font-size:clamp(38px,8vw,60px);color:#fff1cf;margin:6px 0;text-shadow:0 3px 18px #000}
-.gate-text .g-hint{font-family:"Cinzel",serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{50%{opacity:.35}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 
 /* ================= FALLING PETALS ================= */
 .petals{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
@@ -89,75 +52,12 @@ img{max-width:100%}
   100%{transform:translate(-20px,105vh) rotate(400deg)}
 }
 
-/* ================= HERO ================= */
+/* ================= HERO (TEMPLE DOOR IMAGE) ================= */
 .hero{
-  min-height:100vh; min-height:100svh;
+  height:100vh; height:100svh;
   position:relative; overflow:hidden;
-  display:flex; align-items:flex-end; justify-content:center;
-  padding:28px 16px 48px;
-  isolation:isolate;
+  background:#1d0a0d url("temple-door.png") center center/cover no-repeat;
 }
-.hero-bg{
-  position:absolute; inset:0; z-index:-2;
-  background:url("temple-door.png") center 40%/cover no-repeat;
-  animation:kenburns 22s ease-in-out infinite alternate;
-}
-.hero::before{
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg,rgba(46,13,19,.10) 0%,rgba(46,13,19,.20) 45%,rgba(46,13,19,.80) 100%);
-}
-.hero::after{
-  content:""; position:absolute; inset:14px;
-  border:1px solid rgba(239,213,155,.7);
-  outline:1px solid rgba(239,213,155,.35); outline-offset:6px;
-  pointer-events:none;
-}
-@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
-
-.hero-card{
-  position:relative; text-align:center;
-  width:min(100%,600px);
-  padding:38px 24px 34px;
-  background:rgba(255,248,233,.9);
-  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  border-radius:200px 200px 14px 14px;
-  border:1px solid var(--gold);
-  box-shadow:0 0 0 6px rgba(255,248,233,.35),0 25px 60px #1a060a88;
-}
-.om{
-  font-family:"Noto Serif Kannada",serif;
-  color:var(--wine);
-  font-size:clamp(15px,3vw,20px);
-  line-height:1.9;
-}
-.eyebrow{
-  font-family:"Cinzel",serif;
-  text-transform:uppercase; letter-spacing:4px;
-  color:#956c3c; font-size:11px; margin-top:14px;
-}
-h1{
-  font-size:clamp(46px,10vw,78px);
-  font-weight:500; line-height:.95;
-  color:var(--wine); margin:14px 0 8px;
-}
-.amp{font-family:"Great Vibes",cursive;color:var(--gold);font-size:.8em}
-.hero-date{
-  font-family:"Cinzel",serif;
-  font-size:clamp(15px,3.4vw,19px);
-  color:var(--wine2); letter-spacing:3px; margin:16px 0 4px;
-}
-.hero-place{font-size:17px;color:#72534a;font-style:italic}
-.scroll-cue{
-  margin:18px auto 0; width:24px; height:38px;
-  border:2px solid var(--gold); border-radius:14px; position:relative;
-}
-.scroll-cue::after{
-  content:""; position:absolute; left:50%; top:7px;
-  width:4px; height:8px; margin-left:-2px;
-  background:var(--wine); border-radius:2px;
-  animation:cue 1.6s infinite;
-}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
 /* ================= COMMON ================= */
 main{position:relative}
@@ -176,6 +76,12 @@ main{position:relative}
   color:#fff5e4;
 }
 .wrap{max-width:1000px;margin:auto}
+.om{
+  font-family:"Noto Serif Kannada",serif;
+  color:var(--wine);
+  font-size:clamp(15px,3vw,20px);
+  line-height:1.9;
+}
 .kicker{
   font-family:"Cinzel",serif;
   text-transform:uppercase; letter-spacing:4px;
@@ -349,7 +255,6 @@ main{position:relative}
 /* ================= RESPONSIVE ================= */
 @media(max-width:700px){
   .section{padding:60px 16px}
-  .hero-card{padding:32px 16px 26px;border-radius:160px 160px 12px 12px}
   .blessing-grid,.events,.venue{grid-template-columns:1fr}
   .blessing-grid{text-align:center;gap:40px}
   .family-grid{grid-template-columns:1fr;max-width:340px}
@@ -359,41 +264,19 @@ main{position:relative}
   .venue iframe{min-height:240px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-bg,.petal{animation:none}
+  .petal{animation:none}
   .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
-<body class="locked">
-
-<!-- ============ TEMPLE DOOR GATE (opens automatically) ============ -->
-<div class="gate" id="gate" aria-hidden="true">
-  <div class="door left"><div class="door-img"></div></div>
-  <div class="door right"><div class="door-img"></div></div>
-  <div class="gate-text">
-    <div class="g-om">॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀದೇವಿ ಕೃಪೆ ॥</div>
-    <div class="g-names">Vivek &amp; Dhanushree</div>
-    <div class="g-hint">The doors are opening…</div>
-  </div>
-</div>
+<body>
 
 <div class="petals" id="petals"></div>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="hero-bg"></div>
-  <div class="hero-card">
-    <div class="om">
-      ॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀದೇವಿ ಕೃಪೆ ॥<br>
-      ॥ ಶ್ರೀ ಸೌಮ್ಯಕೇಶವ ಪ್ರಸನ್ನ ॥
-    </div>
-    <div class="eyebrow">Together with their families</div>
-    <h1>Vivek <span class="amp">&amp;</span><br>Dhanushree</h1>
-    <div class="hero-date">13 &amp; 14 December 2026</div>
-    <div class="hero-place">Channarayapatna · Hassan District</div>
-    <div class="scroll-cue"></div>
-  </div>
+<!-- ============ FIRST PAGE: TEMPLE DOOR IMAGE ============ -->
+<section class="hero" id="top" aria-label="Vivek and Dhanushree wedding invitation">
+  <h1 class="sr-only">Vivek &amp; Dhanushree - 13 &amp; 14 December 2026</h1>
 </section>
 
 <main id="invitation">
@@ -533,4 +416,124 @@ main{position:relative}
         </a>
       </div>
       <iframe loading="lazy" title="Venue map"
-        src="https://www.google.com/maps?q=Kariyappagowda+Kalyana+Mantapa+BM+Road+Channarayapatn
+        src="https://www.google.com/maps?q=Kariyappagowda+Kalyana+Mantapa+BM+Road+Channarayapatna&output=embed"></iframe>
+    </div>
+
+    <p class="address-note">
+      Shalini Vidhya Samsthe<br>
+      Gandhi Circle, Channarayapatna, Hassan District
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <h2>With warm regards</h2>
+  <p>With best compliments from</p>
+  <p><b>Relatives &amp; Friends</b></p>
+  <div class="divider"><span></span>
+    <svg viewBox="0 0 64 32"><path d="M32 3c5 7 6 14 0 25-6-11-5-18 0-25z"/><path d="M32 28C26 19 18 15 6 15c6 7 14 11 26 13z"/><path d="M32 28c6-9 14-13 26-13-6 7-14 11-26 13z"/></svg>
+  <span></span></div>
+  <p>We look forward to celebrating with you!</p>
+  <div class="fnames">Vivek &amp; Dhanushree</div>
+</footer>
+
+<audio id="weddingMusic" src="wedding-music.mp3" preload="auto" loop playsinline></audio>
+
+<script>
+/* ---------- COUNTDOWN ---------- */
+const target = new Date("2026-12-14T09:36:00+05:30").getTime();
+function tick(){
+  const d = Math.max(0, target - Date.now());
+  document.getElementById("days").textContent    = Math.floor(d/86400000);
+  document.getElementById("hours").textContent   = Math.floor(d%86400000/3600000);
+  document.getElementById("minutes").textContent = Math.floor(d%3600000/60000);
+  document.getElementById("seconds").textContent = Math.floor(d%60000/1000);
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- REVEAL ON SCROLL ---------- */
+try{
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+}catch(e){
+  document.querySelectorAll(".reveal").forEach(x=>x.classList.add("visible"));
+}
+
+/* ---------- FALLING PETALS ---------- */
+const petalBox = document.getElementById("petals");
+for(let i=0;i<18;i++){
+  const p = document.createElement("span");
+  p.className = "petal" + (i%3===0 ? " marigold" : "");
+  p.style.left = Math.random()*100 + "vw";
+  p.style.animationDuration = (9 + Math.random()*9) + "s";
+  p.style.animationDelay = (-Math.random()*15) + "s";
+  petalBox.appendChild(p);
+}
+
+/* ---------- AUTO-PLAY MUSIC (no button) ---------- */
+const audio = document.getElementById("weddingMusic");
+audio.volume = 0.6;
+const unlockEvents = ["pointerdown","touchstart","touchend","click","keydown"];
+
+function removeUnlock(){
+  unlockEvents.forEach(ev=>document.removeEventListener(ev, unlock, true));
+}
+function tryPlay(){
+  const p = audio.play();
+  if(p && p.then){
+    p.then(removeUnlock).catch(()=>{});
+  }
+}
+function unlock(){ if(audio.paused) tryPlay(); }
+unlockEvents.forEach(ev=>document.addEventListener(ev, unlock, {capture:true, passive:true}));
+
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden){ audio.pause(); } else { tryPlay(); }
+});
+tryPlay();                         // try immediately on open
+window.addEventListener("load", tryPlay);
+
+/* ---------- GENTLE AUTO-SCROLL ---------- */
+const SPEED = 40;            // pixels per second (increase for faster scroll)
+const START_AFTER = 3000;    // starts 3 sec after page opens
+const RESUME_AFTER = 5000;   // resumes 5 sec after the guest stops touching
+let autoOn = false, lastT = 0, acc = 0, idleTimer = null;
+
+function atBottom(){
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+}
+function step(t){
+  if(!autoOn){ lastT = 0; return; }
+  if(lastT){
+    acc += SPEED * (t - lastT) / 1000;
+    const px = Math.floor(acc);
+    if(px > 0){ window.scrollBy(0, px); acc -= px; }
+  }
+  lastT = t;
+  if(atBottom()){ autoOn = false; return; }
+  requestAnimationFrame(step);
+}
+function startAuto(){
+  if(autoOn || atBottom()) return;
+  autoOn = true; lastT = 0;
+  requestAnimationFrame(step);
+}
+function pauseAuto(){
+  autoOn = false;
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(startAuto, RESUME_AFTER);
+}
+["wheel","touchstart","pointerdown","keydown"].forEach(ev=>
+  window.addEventListener(ev, pauseAuto, {passive:true})
+);
+setTimeout(startAuto, START_AFTER);
+</script>
+
+</body>
+</html>
