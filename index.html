@@ -478,7 +478,7 @@ for(let i=0;i<18;i++){
 
 /* ---------- AUTO-PLAY MUSIC (no button) ---------- */
 const audio = document.getElementById("weddingMusic");
-audio.volume = 0.6;
+audio.volume = 0.7;
 const unlockEvents = ["pointerdown","touchstart","touchend","click","keydown"];
 
 function removeUnlock(){
@@ -501,8 +501,8 @@ window.addEventListener("load", tryPlay);
 
 /* ---------- GENTLE AUTO-SCROLL ---------- */
 const SPEED = 40;            // pixels per second (increase for faster scroll)
-const START_AFTER = 3000;    // starts 3 sec after page opens
-const RESUME_AFTER = 5000;   // resumes 5 sec after the guest stops touching
+const START_AFTER = 2000;    // starts 3 sec after page opens
+const RESUME_AFTER = 3000;   // resumes 5 sec after the guest stops touching
 let autoOn = false, lastT = 0, acc = 0, idleTimer = null;
 
 function atBottom(){
